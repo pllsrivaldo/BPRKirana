@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Live Chat & Helpdesk</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .chat-container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      height: 500px;
+    }
+    .chat-header {
+      padding: 15px;
+      background: #1d4ed8;
+      color: white;
+      font-weight: bold;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+    }
+    .chat-message {
+      margin-bottom: 12px;
+    }
+    .user {
+      text-align: right;
+      color: #1d4ed8;
+    }
+    .bot {
+      text-align: left;
+      color: #16a34a;
+    }
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #ccc;
+    }
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-right: 10px;
+    }
+    .chat-input button {
+      padding: 10px 15px;
+      background: #1d4ed8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .chat-input button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">💬 Live Chat & Helpdesk</div>
+    <div class="chat-box" id="chatBox">
+      <div class="chat-message bot">Halo! Ada yang bisa kami bantu?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Ketik pertanyaan Anda..." />
+      <button onclick="sendMessage()">Kirim</button>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const chatBox = document.getElementById("chatBox");
+      const message = input.value.trim();
+
+      if (message === "") return;
+
+      const userMsg = `<div class="chat-message user">${message}</div>`;
+      chatBox.innerHTML += userMsg;
+
+      // Simple bot response (simulasi)
+      let botReply = "Mohon maaf, pertanyaan Anda sedang diproses.";
+      if (message.toLowerCase().includes("pinjaman")) {
+        botReply = "Silakan buka menu 'Pengajuan Pinjaman' untuk informasi lebih lanjut.";
+      } else if (message.toLowerCase().includes("kyc")) {
+        botReply = "Untuk KYC, silakan unggah dokumen KTP dan selfie pada menu 'Registrasi & KYC'.";
+      }
+
+      const botMsg = `<div class="chat-message bot">${botReply}</div>`;
+      setTimeout(() => {
+        chatBox.innerHTML += botMsg;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 700);
+
+      input.value = "";
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>

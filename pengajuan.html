@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pengajuan Pinjaman</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body onload="protectPage()">
+  <nav class="navbar">
+    <h1>Pengajuan Pinjaman</h1>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <main class="form-page">
+    <form id="loanForm">
+      <h2>Formulir Pengajuan</h2>
+
+      <label for="jenis">Jenis Pinjaman:</label>
+      <select id="jenis" required>
+        <option value="">-- Pilih --</option>
+        <option value="Konsumtif">Konsumtif</option>
+        <option value="Produktif">Produktif</option>
+        <option value="Multiguna">Multiguna</option>
+      </select>
+
+      <label for="jumlah">Jumlah Pinjaman (Rp):</label>
+      <input type="number" id="jumlah" required min="1000000" />
+
+      <label for="tenor">Tenor (bulan):</label>
+      <select id="tenor" required>
+        <option value="">-- Pilih --</option>
+        <option>6</option>
+        <option>12</option>
+        <option>24</option>
+        <option>36</option>
+      </select>
+
+      <label for="tujuan">Tujuan Pinjaman:</label>
+      <textarea id="tujuan" required></textarea>
+
+      <button type="submit">Ajukan Pinjaman</button>
+      <p id="loanStatus" class="success"></p>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById("loanForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("loanStatus").textContent = "Pengajuan berhasil. Status: Menunggu Verifikasi.";
+    });
+  </script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

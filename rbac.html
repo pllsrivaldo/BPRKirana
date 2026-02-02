@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Role-Based Access Control</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .rbac-container {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .rbac-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background-color: #f4f4f4;
+    }
+    select {
+      padding: 6px;
+    }
+    .btn-save {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #1d4ed8;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn-save:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="rbac-container">
+    <h2>Manajemen Role Pengguna</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role Saat Ini</th>
+          <th>Ubah Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>nasabah01</td>
+          <td>nasabah01@example.com</td>
+          <td>Nasabah</td>
+          <td>
+            <select>
+              <option>Nasabah</option>
+              <option>AO</option>
+              <option>Supervisor</option>
+              <option>Direksi</option>
+              <option>Admin</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>admin01</td>
+          <td>admin01@example.com</td>
+          <td>Admin</td>
+          <td>
+            <select>
+              <option>Admin</option>
+              <option>AO</option>
+              <option>Supervisor</option>
+              <option>Direksi</option>
+              <option>Nasabah</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <button class="btn-save" onclick="alert('Perubahan role disimpan!')">Simpan Perubahan</button>
+  </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Status Pinjaman</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="protectPage()">
+  <nav class="navbar">
+    <h1>Tracking Status Pinjaman</h1>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <main class="form-page">
+    <h2>Status Pengajuan</h2>
+    <div class="timeline">
+      <div class="timeline-item done">📤 Diajukan</div>
+      <div class="timeline-item done">🔍 Diverifikasi</div>
+      <div class="timeline-item">🗂️ Disetujui Supervisor</div>
+      <div class="timeline-item">✅ Final Approval Direksi</div>
+    </div>
+    <p class="info">* Status akan diperbarui secara otomatis</p>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

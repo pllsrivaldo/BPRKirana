@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cek SLIK - BPR</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body onload="protectPage()">
+  <nav class="navbar">
+    <h1>🔍 Cek SLIK (Riwayat Kredit)</h1>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <main class="form-page">
+    <h2>Cek Riwayat Kredit Anda</h2>
+    <p class="info">Masukkan NIK Anda untuk melihat status riwayat kredit di SLIK OJK.</p>
+
+    <label for="nik">NIK</label>
+    <input type="text" id="nik" placeholder="Nomor Induk Kependudukan" />
+
+    <button onclick="cekSLIK()">Cek SLIK</button>
+
+    <div id="hasilCek" class="success" style="display: none; margin-top: 1rem;">
+      Status SLIK: Tidak ada catatan negatif.
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>
+    function cekSLIK() {
+      // Simulasi API response
+      document.getElementById("hasilCek").style.display = "block";
+    }
+  </script>
+</body>
+</html>

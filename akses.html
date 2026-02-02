@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Role-Based Access Control</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="protectPage(); tampilkanAkses();">
+  <nav class="navbar">
+    <span>🔐 Role-Based Access</span>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <main class="container">
+    <h2>Hak Akses Berdasarkan Peran</h2>
+    <div class="akses-box">
+      <label for="role">Pilih Role:</label>
+      <select id="role" onchange="tampilkanAkses()">
+        <option value="nasabah">Nasabah</option>
+        <option value="ao">Account Officer</option>
+        <option value="supervisor">Supervisor</option>
+        <option value="direksi">Direksi</option>
+        <option value="admin">Admin</option>
+      </select>
+
+      <div id="aksesDetail" class="akses-detail"></div>
+    </div>
+  </main>
+
+  <script>
+    const akses = {
+      nasabah: [
+        "Melihat status pengajuan",
+        "Melakukan pengajuan pinjaman",
+        "Mengisi form KYC",
+        "Mengakses laporan transaksi"
+      ],
+      ao: [
+        "Meninjau pengajuan pinjaman awal",
+        "Memberi rekomendasi awal",
+        "Melihat dokumen nasabah"
+      ],
+      supervisor: [
+        "Menyetujui/reject hasil AO",
+        "Melihat semua pengajuan cabang"
+      ],
+      direksi: [
+        "Approval akhir pinjaman besar",
+        "Monitoring risiko dan NPL"
+      ],
+      admin: [
+        "Mengelola data pengguna",
+        "Mengatur role akses",
+        "Melihat audit trail"
+      ]
+    };
+
+    function tampilkanAkses() {
+      const role = document.getElementById("role").value;
+      const container = document.getElementById("aksesDetail");
+      const list = akses[role].map(item => `<li>${item}</li>`).join("");
+      container.innerHTML = `<h3>Hak Akses: ${role.charAt(0).toUpperCase() + role.slice(1)}</h3><ul>${list}</ul>`;
+    }
+  </script>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

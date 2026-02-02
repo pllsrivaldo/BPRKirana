@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Kredit Macet</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body onload="protectPage();">
+  <nav class="navbar">
+    <span>📉 Laporan Kredit Macet</span>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <main class="container">
+    <h2>Daftar Kredit Macet</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Nama Debitur</th>
+          <th>No. Pinjaman</th>
+          <th>Total Tunggakan</th>
+          <th>Hari Menunggak</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="laporanTable">
+        <tr>
+          <td>Andi Prasetyo</td>
+          <td>PNJ2025001</td>
+          <td>Rp 5.200.000</td>
+          <td>45 hari</td>
+          <td class="danger">Macet</td>
+        </tr>
+        <tr>
+          <td>Dewi Lestari</td>
+          <td>PNJ2025012</td>
+          <td>Rp 3.800.000</td>
+          <td>62 hari</td>
+          <td class="danger">Restrukturisasi</td>
+        </tr>
+        <tr>
+          <td>Joko Santoso</td>
+          <td>PNJ2025043</td>
+          <td>Rp 7.900.000</td>
+          <td>90 hari</td>
+          <td class="danger">DPK (NPL)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button onclick="unduhLaporan()">📥 Unduh Laporan</button>
+  </main>
+
+  <script>
+    function unduhLaporan() {
+      alert("Laporan berhasil diunduh (simulasi).");
+      // Jika ingin dihubungkan ke PDF atau Excel, gunakan JS Library seperti jsPDF atau SheetJS
+    }
+  </script>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

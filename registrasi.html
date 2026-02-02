@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registrasi & KYC</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body onload="protectPage()">
+  <nav class="navbar">
+    <h1>Registrasi & KYC</h1>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <main class="form-page">
+    <form id="kycForm">
+      <h2>Data Diri Nasabah</h2>
+
+      <label for="nama">Nama Lengkap:</label>
+      <input type="text" id="nama" required />
+
+      <label for="ktp">Upload KTP:</label>
+      <input type="file" id="ktp" accept="image/*" required />
+
+      <label for="npwp">Upload NPWP:</label>
+      <input type="file" id="npwp" accept="image/*" required />
+
+      <label for="selfie">Foto Selfie dengan KTP:</label>
+      <input type="file" id="selfie" accept="image/*" required />
+
+      <button type="submit">Kirim Data</button>
+      <p id="kycStatus" class="success"></p>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById("kycForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("kycStatus").textContent = "Registrasi & KYC berhasil dikirim!";
+    });
+  </script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

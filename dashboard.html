@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Nasabah - BPR</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #f2f6fc;
+      color: #333;
+    }
+
+    nav.navbar {
+      background-color: #002B5B;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav.navbar h1 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    nav.navbar button {
+      background: #ff5959;
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    main {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    main h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #002B5B;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-decoration: none;
+      color: #002B5B;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .card::after {
+      content: " →";
+      float: right;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      main h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body onload="protectPage()">
+  <nav class="navbar">
+    <h1>🏦 BPR Kirana</h1>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <main>
+    <h2>Selamat datang, Nasabah!</h2>
+    <div class="card-grid">
+      <a href="registrasi.html" class="card">📇 Registrasi & KYC</a>
+      <a href="pengajuan.html" class="card">💰 Pengajuan Pinjaman</a>
+      <a href="tracking.html" class="card">📊 Tracking Status</a>
+      <a href="approval.html" class="card">✅ Approval Pinjaman</a>
+      <a href="laporan.html" class="card">📉 Laporan Kredit Macet</a>
+      <a href="riwayat.html" class="card">📜 Riwayat Transaksi</a>
+      <a href="chat.html" class="card">💬 Bantuan & Chat</a>
+      <a href="api-slik.html" class="card">🔍 Cek SLIK (Riwayat Kredit)</a>
+      <a href="collateral.html" class="card">🏠 Jaminan Pinjaman</a>
+      <a href="notifikasi.html" class="card">🔔 Notifikasi</a>
+      <a href="audit.html" class="card">📁 Audit Trail</a>
+      <a href="helpdesk.html" class="card">🆘 Helpdesk</a>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

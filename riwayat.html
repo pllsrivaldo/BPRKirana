@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Riwayat Transaksi - BPR</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body onload="protectPage()">
+  <nav class="navbar">
+    <h1>📜 Riwayat Transaksi</h1>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <main class="form-page">
+    <h2>Riwayat Transaksi Anda</h2>
+    <p class="info">Berikut adalah daftar transaksi pinjaman yang telah Anda lakukan.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>ID Transaksi</th>
+          <th>Tanggal</th>
+          <th>Jumlah</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>TX1001</td>
+          <td>2024-04-01</td>
+          <td>Rp10.000.000</td>
+          <td>Lunas</td>
+        </tr>
+        <tr>
+          <td>TX1002</td>
+          <td>2024-08-15</td>
+          <td>Rp5.000.000</td>
+          <td>Berjalan</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

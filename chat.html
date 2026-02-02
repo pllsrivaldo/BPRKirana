@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bantuan & Chat - BPR</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body onload="protectPage()">
+  <nav class="navbar">
+    <h1>💬 Bantuan & Chat</h1>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <main class="form-page">
+    <h2>Hubungi Bantuan</h2>
+    <p class="info">Tim kami siap membantu Anda. Kirimkan pertanyaan melalui formulir ini:</p>
+
+    <label for="nama">Nama</label>
+    <input type="text" id="nama" placeholder="Nama lengkap Anda" />
+
+    <label for="pesan">Pesan</label>
+    <textarea id="pesan" rows="5" placeholder="Tulis pertanyaan atau kendala Anda..."></textarea>
+
+    <button onclick="kirimPesan()">Kirim</button>
+
+    <p class="success" id="notif" style="display: none;">Pesan berhasil dikirim!</p>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>
+    function kirimPesan() {
+      document.getElementById('notif').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

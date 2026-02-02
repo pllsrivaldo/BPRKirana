@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Audit Trail Transaksi</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .audit-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .audit-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .audit-log {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    .audit-log th, .audit-log td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    .audit-log th {
+      background-color: #f3f3f3;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      color: white;
+    }
+    .info { background: #0d6efd; }
+    .success { background: #198754; }
+    .danger { background: #dc3545; }
+  </style>
+</head>
+<body>
+  <div class="audit-container">
+    <h2>Audit Trail Transaksi</h2>
+    <table class="audit-log">
+      <thead>
+        <tr>
+          <th>Waktu</th>
+          <th>Pengguna</th>
+          <th>Aksi</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="auditData">
+        <!-- Data akan dimuat dari JavaScript -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const auditTrail = [
+      { waktu: "2025-06-10 08:45", user: "nasabah01", aksi: "Login Berhasil", status: "success" },
+      { waktu: "2025-06-10 09:01", user: "nasabah01", aksi: "Mengajukan Pinjaman Rp 10.000.000", status: "info" },
+      { waktu: "2025-06-10 09:15", user: "nasabah01", aksi: "Logout", status: "success" },
+      { waktu: "2025-06-10 09:30", user: "admin01", aksi: "Menyetujui Pinjaman", status: "success" },
+      { waktu: "2025-06-10 09:45", user: "nasabah02", aksi: "Gagal Login (Salah OTP)", status: "danger" },
+    ];
+
+    const tbody = document.getElementById("auditData");
+    auditTrail.forEach(item => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${item.waktu}</td>
+        <td>${item.user}</td>
+        <td>${item.aksi}</td>
+        <td><span class="badge ${item.status}">${item.status.toUpperCase()}</span></td>
+      `;
+      tbody.appendChild(row);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notifikasi - BPR</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body onload="protectPage()">
+  <nav class="navbar">
+    <h1>🔔 Notifikasi</h1>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <main class="form-page">
+    <h2>Pesan & Notifikasi</h2>
+    <p class="info">Berikut adalah notifikasi terbaru terkait pinjaman dan status pengajuan Anda:</p>
+
+    <ul class="notif-list">
+      <li>
+        <span class="notif-date">10 Juni 2025</span>
+        <p>📩 Pengajuan pinjaman Anda sedang diproses oleh tim BPR.</p>
+      </li>
+      <li>
+        <span class="notif-date">8 Juni 2025</span>
+        <p>✅ Akun Anda telah berhasil diverifikasi melalui proses KYC.</p>
+      </li>
+      <li>
+        <span class="notif-date">5 Juni 2025</span>
+        <p>📥 Data jaminan Anda telah diterima. Tim sedang melakukan penilaian.</p>
+      </li>
+    </ul>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

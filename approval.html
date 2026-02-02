@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Approval Pinjaman</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body onload="protectPage(); loadApprovals();">
+  <nav class="navbar">
+    <span>✅ Approval Pinjaman</span>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <main class="container">
+    <h2>Daftar Pengajuan untuk Persetujuan</h2>
+    <p class="info">Berikut adalah daftar pengajuan pinjaman yang perlu disetujui berdasarkan peran Anda.</p>
+    <div id="approvalList" class="card-grid"></div>
+  </main>
+
+  <script>
+    function loadApprovals() {
+      const currentUser = JSON.parse(localStorage.getItem("loggedInUser"));
+      const role = currentUser?.role;
+
+      const approvals = [
+        { id: 1, nama: "Rudi Hartono", jumlah: 10000000, status: "Pending AO" },
+        { id: 2, nama: "Dina Lestari", jumlah: 5000000, status: "Pending Supervisor" },
+        { id: 3, nama: "Bambang", jumlah: 20000000, status: "Pending Direksi" }
+      ];
+
+      const container = document.getElementById("approvalList");
+      container.innerHTML = "";
+
+      const filtered = approvals.filter(p =>
+        (role === "ao" && p.status === "Pending AO") ||
+        (role === "spv" && p.status === "Pending Supervisor") ||
+        (role === "direksi" && p.status === "Pending Direksi")
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = "<p class='info'>Tidak ada pengajuan untuk Anda saat ini.</p>";
+        return;
+      }
+
+      filtered.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>🔸 ${p.nama}</h3>
+          <p><strong>Jumlah:</strong> Rp ${p.jumlah.toLocaleString("id-ID")}</p>
+          <p><strong>Status:</strong> ${p.status}</p>
+          <button onclick="approve(${p.id}, '${p.nama}')">✅ Approve</button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function approve(id, nama) {
+      const konfirmasi = confirm(`Setujui pengajuan dari ${nama} (ID ${id})?`);
+      if (konfirmasi) {
+        alert(`✅ Pengajuan ID ${id} telah disetujui.`);
+        location.reload();
+      }
+    }
+  </script>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
